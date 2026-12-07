@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viet Legacy Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed and formal: a family's memory deserves air, fine rules, few hues
+   IDEA a hand-bound legacy book and its archive box: gilt edges, ribbon markers, tipped-in photographs
+   PICTURE an archive desk scene: an open book whose spine grows a family tree, photos, a film reel, a tape
+   COLOUR the brand itself: deep navy field, gilt gold, warm paper white; night is the navy everywhere
+   TYPE Playfair Display (the logo's serif contrast) + Be Vietnam Pro (made for Vietnamese diacritics)
+   LAYOUT laptop: picture left 55%, title and actions right; phone: title, picture, actions */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f4,#0c1a22);
+--paper:light-dark(#f3eee3,#11232d);
+--card:light-dark(#ffffff,#152a35);
+--ink:light-dark(#12232d,#efe9dc);
+--soft:light-dark(#4b5862,#b3b9b8);
+--line:light-dark(rgba(18,35,45,.14),rgba(216,185,120,.2));
+--navy:#0e2530;--navy2:#0a1a22;--gold:#b08d50;--gilt:#d8b978;
+--goldink:light-dark(#8a6a32,#d8b978);
+--serif:'Playfair Display',Georgia,'Times New Roman',serif;
+--sans:'Be Vietnam Pro','Segoe UI',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);font-weight:400;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;margin:0;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+p{margin:0 0 14px}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1200px;margin:0 auto}
+.paper{background:var(--paper)}
+.dark{background:var(--navy);color:#efe9dc;--ink:#efe9dc;--soft:#b3b9b8;--line:rgba(216,185,120,.22);--card:#132e3a;--goldink:#d8b978}
+.lede{font-size:18px;color:var(--soft);max-width:62ch}
+.mark{font-family:var(--serif);font-style:italic;color:var(--goldink);font-size:18px;margin:0 0 12px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:48px}
+.head .lede{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--gold);background:var(--gold);color:#0a1a22;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--gilt)}
+.btn.ghost{background:transparent;color:inherit;border-color:currentColor}
+.btn.ghost:hover{color:var(--gilt);border-color:var(--gilt)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(10,26,34,.97);border-bottom:1px solid rgba(216,185,120,.25);color:#efe9dc}
+.nav .in{display:flex;align-items:center;gap:24px;height:68px;padding-inline:max(5vw,16px)}
+.nav .in{max-width:none}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand img{height:44px;width:auto}
+.brand b{font:500 14px/1.2 var(--sans);letter-spacing:.18em;color:#efe9dc;white-space:nowrap}
+.links{display:flex;gap:26px}
+.links a{text-decoration:none;font-size:14.5px;color:rgba(239,233,220,.8);padding:8px 0}
+.links a:hover{color:var(--gilt)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+.menu{display:none;background:none;border:1px solid rgba(216,185,120,.4);color:#efe9dc;width:44px;height:44px;font-size:20px;cursor:pointer}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 20% 30%,rgba(176,141,80,.16),transparent 60%),linear-gradient(180deg,var(--navy2),var(--navy));color:#efe9dc}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.scene{aspect-ratio:6/5;width:100%}
+.scene svg{width:100%;height:100%;display:block}
+.hero h1{font-size:clamp(40px,5.4vw,68px);line-height:1.04;font-weight:500;color:#f5efe2}
+.hero .lede{color:rgba(239,233,220,.78);margin-top:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.motto{margin-top:36px;padding-top:18px;border-top:1px solid rgba(216,185,120,.25);font-family:var(--serif);font-style:italic;color:var(--gilt);font-size:17px}
+.stages{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13.5px;color:rgba(239,233,220,.6);list-style:none;padding:0}
+@media (prefers-reduced-motion:no-preference){.leaf{animation:sway 6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}}
+@keyframes sway{to{transform:rotate(4deg)}}
+
+/* context */
+.ctx{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+blockquote{margin:0;font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1.3;font-weight:500;padding-left:28px;border-left:2px solid var(--gold)}
+cite{display:block;margin-top:18px;font:400 14px var(--sans);color:var(--soft);font-style:normal}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tags span{font-size:14px;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px}
+.about p{color:var(--soft);font-size:16.5px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:28px;border:1px solid var(--line)}
+.vs div{padding:22px}
+.vs div+div{background:var(--navy);color:#efe9dc}
+.vs h4{font:600 15px var(--sans);margin-bottom:10px}
+.vs ul{margin:0;padding:0;list-style:none}
+.vs li{padding:6px 0 6px 24px;position:relative;font-size:15px}
+.vs .no li{color:var(--soft);text-decoration:line-through;text-decoration-color:rgba(176,141,80,.6)}
+.vs .no li::before{content:"✕";position:absolute;left:0;color:var(--soft);font-size:12px;top:9px}
+.vs .yes li::before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;background:var(--gilt);transform:rotate(45deg)}
+.mvv{display:grid;gap:0;border-top:1px solid var(--line)}
+.mvv div{padding:24px 0;border-bottom:1px solid var(--line)}
+.mvv h3{margin-bottom:8px;color:var(--goldink)}
+.vals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:64px;border-top:2px solid var(--gold)}
+.vals div{padding:22px 20px 0 0}
+.vals b{display:block;font:500 30px var(--serif);color:var(--goldink);margin-bottom:6px}
+.vals h4{font-size:18px;margin-bottom:6px}
+.vals p{font-size:14.5px;color:var(--soft)}
+
+/* services: book spines */
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.book{background:var(--card);border:1px solid var(--line);display:grid;grid-template-rows:auto 1fr;position:relative}
+.cover{background:var(--navy);color:#efe9dc;padding:26px 22px 22px 30px;position:relative;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;border-bottom:3px solid var(--gold)}
+.cover::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:rgba(216,185,120,.45)}
+.cover::after{content:"";position:absolute;right:22px;top:-1px;width:14px;height:38px;background:var(--gold);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.cover small{font-family:var(--serif);font-style:italic;color:var(--gilt);font-size:15px}
+.cover h3{font-size:21px;color:#f5efe2;margin-top:6px}
+.book .body{padding:18px 22px 22px}
+.aud{font-size:14px;font-weight:600;color:var(--goldink);margin-bottom:10px}
+.book ul{margin:0;padding:0;list-style:none}
+.book li{font-size:14.5px;padding:7px 0;border-top:1px solid var(--line);color:var(--soft)}
+
+/* audience table */
+.tbl{border-collapse:collapse;width:100%;font-size:15.5px}
+.tbl th{text-align:left;font:600 14px var(--sans);color:var(--soft);padding:0 18px 14px 0;border-bottom:2px solid var(--gold)}
+.tbl td{padding:20px 18px 20px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl td:first-child{font:600 19px var(--serif);width:26%}
+.tbl td:nth-child(2){color:var(--soft)}
+.tbl td:last-child,.tbl th:last-child{text-align:right;padding-right:0;white-space:nowrap;font-weight:600}
+
+/* process */
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+.route::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:rgba(216,185,120,.45)}
+.route li{position:relative;padding-right:22px}
+.route .dot{width:56px;height:56px;border:1px solid var(--gilt);background:var(--navy);display:grid;place-items:center;font:500 20px var(--serif);color:var(--gilt);border-radius:50%;margin-bottom:22px;position:relative}
+.route li:last-child .dot{background:var(--gold);color:#0a1a22}
+.route h4{font-size:19px;margin-bottom:10px;color:#f5efe2}
+.route p{font-size:14.5px;color:rgba(239,233,220,.72)}
+
+/* pricing */
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);padding:30px 24px;display:flex;flex-direction:column}
+.plan.hot{background:var(--navy);color:#efe9dc;border-color:var(--gold);--soft:#c4c6c2;--line:rgba(216,185,120,.25);position:relative}
+.plan .tag{position:absolute;top:-13px;left:24px;background:var(--gold);color:#0a1a22;font-size:12.5px;font-weight:600;padding:3px 10px}
+.plan h3{font-size:22px}
+.amt{font:500 26px/1.2 var(--serif);color:var(--goldink);margin:14px 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.plan.hot .amt{color:var(--gilt)}
+.plan ul{margin:0 0 22px;padding:0;list-style:none;flex:1}
+.plan li{padding:7px 0 7px 22px;position:relative;font-size:14.5px;color:var(--soft)}
+.plan li::before{content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.plan .btn{width:100%}
+.note{font-size:14px;color:var(--soft);margin-top:26px;max-width:80ch}
+
+/* strengths */
+.diff{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.diff div{padding:26px 24px 10px 0;border-right:1px solid var(--line);margin-right:24px}
+.diff div:last-child{border-right:0;margin-right:0}
+.diff svg{width:40px;height:40px;margin-bottom:16px;stroke:var(--goldink);fill:none;stroke-width:1.4}
+.diff h4{font-size:19px;margin-bottom:8px}
+.diff p{font-size:14.5px;color:var(--soft)}
+
+/* portfolio */
+.folio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.fol{background:var(--card);border:1px solid var(--line);padding:0 0 18px}
+.fol .tab{display:inline-block;background:var(--gold);color:#0a1a22;font:600 13.5px var(--sans);padding:6px 16px;margin:0 0 8px 22px}
+.fol ul{margin:0;padding:0 22px;list-style:none}
+.fol li{font:500 17px/1.35 var(--serif);padding:12px 0;border-bottom:1px solid var(--line)}
+.fol li:last-child{border-bottom:0}
+
+/* cta */
+.cta{text-align:center;background:radial-gradient(ellipse at 50% 0,rgba(176,141,80,.22),transparent 65%),var(--navy2);color:#efe9dc}
+.cta blockquote{border:0;padding:0;max-width:24ch;margin:0 auto 32px;color:#f5efe2}
+.cta svg{width:64px;height:24px;margin:0 auto 26px;display:block}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px}
+.cl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 16px;padding:14px 0;border-top:1px solid var(--line);font-size:15.5px}
+.cl span:first-child{color:var(--soft);font-size:14px}
+.cl a{color:var(--goldink);overflow-wrap:anywhere}
+form{background:var(--card);border:1px solid var(--line);padding:clamp(20px,3vw,36px);display:grid;gap:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+input,select,textarea{width:100%;font:16px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-bottom-color:var(--gold);padding:12px 14px;min-height:48px;border-radius:0}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-self:start}
+.fn{font-size:14px;color:var(--soft);margin:0}
+.ok{display:none;border-left:2px solid var(--gold);padding:12px 16px;background:var(--paper);font-size:15px}
+.ok.show{display:block}
+
+/* footer */
+footer{background:var(--navy2);color:rgba(239,233,220,.75);font-size:14.5px}
+.ft{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(216,185,120,.2)}
+.ft img{width:210px}
+.ft h5{font:600 14px var(--sans);color:var(--gilt);margin:0 0 12px}
+.ft a{display:block;text-decoration:none;padding:5px 0;overflow-wrap:anywhere}
+.ft a:hover{color:var(--gilt)}
+.fb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-top:22px;font-size:13.5px;color:rgba(239,233,220,.5)}
+
+@media(max-width:1100px){
+.links{gap:18px}.links a{font-size:14px}
+.shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prices{grid-template-columns:repeat(2,minmax(0,1fr))}
+.route{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}
+.route::before{display:none}
+.diff{grid-template-columns:repeat(3,minmax(0,1fr))}
+.diff div:nth-child(3){border-right:0;margin-right:0}
+.folio{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vals{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+}
+@media(max-width:900px){
+.links,.nav .btn{display:none}
+.menu{display:block}
+.nav.open .links{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:#0a1a22;padding:8px max(5vw,16px) 18px;gap:0;border-bottom:1px solid rgba(216,185,120,.25)}
+.nav.open .links a{padding:12px 0;border-bottom:1px solid rgba(216,185,120,.12)}
+.hero .in{grid-template-columns:minmax(0,1fr);gap:28px}
+.hero .txt{display:contents}
+.hero h1{order:1}.scene{order:2;max-width:560px}.hero .rest{order:3}
+.head,.ctx,.about,.contact{grid-template-columns:minmax(0,1fr);gap:28px}
+.ft{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ft>div:first-child{grid-column:1/-1}
+}
+@media(max-width:600px){
+.brand b{font-size:12px;letter-spacing:.12em}
+.shelf,.prices,.folio,.diff,.route,.vs{grid-template-columns:minmax(0,1fr)}
+.vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.diff div{border-right:0;margin-right:0;border-bottom:1px solid var(--line);padding-bottom:18px}
+.cover{min-height:140px}
+.row{grid-template-columns:minmax(0,1fr)}
+form .btn{justify-self:stretch}
+.ft{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tbl thead{display:none}
+.tbl tr{display:grid;padding:16px 0;border-bottom:1px solid var(--line)}
+.tbl td{border:0;padding:3px 0;width:auto!important;text-align:left!important}
+.tbl td:last-child{color:var(--goldink)}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="in">
+    <a href="#top" class="brand"><img src="data:image/jpeg;base64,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" alt=""><b>VIET LEGACY CENTER</b></a>
+    <nav class="links" id="links">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#dich-vu">Dịch vụ</a>
+      <a href="#quy-trinh">Quy trình</a>
+      <a href="#bang-gia">Bảng giá</a>
+      <a href="#du-an">Dự án mẫu</a>
+      <a href="#lien-he">Liên hệ</a>
+    </nav>
+    <a href="#lien-he" class="btn">Đặt lịch tư vấn</a>
+    <button class="menu" id="menu" aria-label="Mở menu" aria-expanded="false" aria-controls="links">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero band">
+  <div class="in">
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#efe6d2"/><stop offset="1" stop-color="#f8f2e4"/></linearGradient>
+          <linearGradient id="pg2" x1="1" x2="0"><stop offset="0" stop-color="#efe6d2"/><stop offset="1" stop-color="#f8f2e4"/></linearGradient>
+          <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9cf92"/><stop offset="1" stop-color="#9c7a40"/></linearGradient>
+          <linearGradient id="ph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d7a5c"/><stop offset="1" stop-color="#4c3f2c"/></linearGradient>
+          <g id="lf"><path d="M0 0c6-10 18-12 24-8c-4 8-14 12-24 8z" fill="#c9a865"/></g>
+        </defs>
+        <!-- desk light -->
+        <ellipse cx="300" cy="420" rx="290" ry="60" fill="#071319" opacity=".7"/>
+        <!-- film reel -->
+        <g transform="translate(470 330)">
+          <circle r="62" fill="#1b3644" stroke="#d8b978" stroke-opacity=".5"/>
+          <circle r="52" fill="none" stroke="#2a4a59" stroke-width="2"/>
+          <g fill="#0e2530"><circle cx="0" cy="-30" r="13"/><circle cx="28" cy="10" r="13"/><circle cx="-28" cy="10" r="13"/><circle cx="17" cy="24" r="0"/></g>
+          <circle r="7" fill="#d8b978"/>
+          <path d="M-60 20 Q-110 70 -170 74" stroke="#2a4652" stroke-width="14" fill="none"/>
+          <path d="M-60 20 Q-110 70 -170 74" stroke="#d8b978" stroke-opacity=".35" stroke-width="14" stroke-dasharray="3 7" fill="none"/>
+        </g>
+        <!-- photos stack -->
+        <g transform="translate(40 250) rotate(-9)">
+          <rect width="150" height="118" fill="#e9e0cc"/><rect x="10" y="10" width="130" height="86" fill="url(#ph)"/>
+          <circle cx="58" cy="44" r="13" fill="#b3a07c"/><path d="M36 96c4-26 40-26 44 0z" fill="#b3a07c"/>
+          <circle cx="96" cy="48" r="11" fill="#a69270"/><path d="M78 96c3-22 34-22 38 0z" fill="#a69270"/>
+        </g>
+        <g transform="translate(60 214) rotate(6)">
+          <rect width="128" height="104" fill="#f1ead8"/><rect x="9" y="9" width="110" height="74" fill="#5d6f74"/>
+          <path d="M9 83l34-30 26 20 22-16 28 26z" fill="#3b4e55"/><circle cx="92" cy="28" r="9" fill="#d8b978" opacity=".8"/>
+        </g>
+        <!-- cassette -->
+        <g transform="translate(400 410) rotate(-4)">
+          <rect width="120" height="70" rx="5" fill="#2a2b2d"/><rect x="12" y="10" width="96" height="30" rx="2" fill="#d8b978"/>
+          <circle cx="36" cy="52" r="9" fill="#111"/><circle cx="84" cy="52" r="9" fill="#111"/>
+          <text x="60" y="30" text-anchor="middle" font-family="Georgia" font-size="11" font-style="italic" fill="#0e2530">Ông kể · 1987</text>
+        </g>
+        <!-- open book -->
+        <g transform="translate(150 300)">
+          <path d="M-10 118 L150 132 L310 118 L310 128 L150 144 L-10 128z" fill="#0b1c24"/>
+          <path d="M0 10 Q75 -6 150 16 L150 132 Q75 112 0 122z" fill="url(#pg)"/>
+          <path d="M300 10 Q225 -6 150 16 L150 132 Q225 112 300 122z" fill="url(#pg2)"/>
+          <path d="M150 16 L150 132" stroke="#b08d50" stroke-width="1.5"/>
+          <path d="M150 20 L158 160 L164 150 L170 158 L162 18z" fill="#b08d50"/>
+          <g stroke="#9a8f7a" stroke-width="1.2" opacity=".7">
+            <path d="M18 34 Q70 24 132 36"/><path d="M18 48 Q70 38 132 50"/><path d="M18 62 Q70 52 132 64"/><path d="M18 76 Q70 66 110 74"/>
+            <path d="M168 36 Q230 24 282 34"/><path d="M168 50 Q230 38 282 48"/>
+          </g>
+          <rect x="178" y="60" width="60" height="46" fill="#5d6f74" transform="rotate(-3 208 83)"/>
+          <path d="M250 70h32M250 82h28M250 94h32" stroke="#9a8f7a" stroke-width="1.2"/>
+        </g>
+        <!-- family tree from the spine -->
+        <g stroke="url(#gl)" fill="none" stroke-linecap="round">
+          <path d="M300 316 C300 260 298 220 300 150" stroke-width="5"/>
+          <path d="M300 250 C270 230 230 222 200 190" stroke-width="3"/>
+          <path d="M300 230 C330 210 372 206 400 176" stroke-width="3"/>
+          <path d="M300 180 C280 160 262 130 246 108" stroke-width="2.4"/>
+          <path d="M300 175 C320 150 342 128 360 104" stroke-width="2.4"/>
+          <path d="M200 190 C186 170 176 150 168 132" stroke-width="2"/>
+          <path d="M400 176 C414 156 428 140 444 128" stroke-width="2"/>
+          <path d="M300 150 C300 120 300 90 300 62" stroke-width="2.4"/>
+        </g>
+        <g fill="#0e2530" stroke="#d8b978" stroke-width="1.6">
+          <circle cx="200" cy="190" r="12"/><circle cx="400" cy="176" r="12"/>
+          <circle cx="246" cy="108" r="10"/><circle cx="360" cy="104" r="10"/>
+          <circle cx="168" cy="132" r="9"/><circle cx="444" cy="128" r="9"/>
+          <circle cx="300" cy="56" r="14" fill="#b08d50"/>
+        </g>
+        <g class="leaf"><use href="#lf" x="214" y="214"/><use href="#lf" x="356" y="196" transform="rotate(-30 368 200)"/><use href="#lf" x="270" y="140"/><use href="#lf" x="320" y="120" transform="rotate(-50 330 124)"/><use href="#lf" x="184" y="150"/><use href="#lf" x="418" y="146" transform="rotate(-40 428 150)"/><use href="#lf" x="300" y="86" transform="rotate(-70 310 90)"/></g>
+        <!-- dust sparks -->
+        <g fill="#d8b978"><circle cx="120" cy="80" r="1.6" opacity=".6"/><circle cx="520" cy="90" r="1.4" opacity=".5"/><circle cx="470" cy="210" r="1.2" opacity=".5"/><circle cx="90" cy="170" r="1.2" opacity=".4"/><circle cx="380" cy="40" r="1.6" opacity=".6"/></g>
+      </svg>
+    </div>
+    <div class="txt">
+      <h1>Ký ức hôm nay, di sản mai sau.</h1>
+      <div class="rest">
+        <p class="lede">Viet Legacy Center đồng hành cùng cá nhân, gia đình, doanh nghiệp và cộng đồng để nhận diện, sưu tầm, biên soạn và chuyển giao di sản của mình: bằng sách, phim tư liệu, không gian số và những cuộc đối thoại đáng nhớ, cho các thế hệ tương lai.</p>
+        <div class="ctas">
+          <a href="#lien-he" class="btn">Bắt đầu hành trình di sản</a>
+          <a href="#dich-vu" class="btn ghost">Xem 5 dòng dịch vụ</a>
+        </div>
+        <p class="motto">“Today's memories, tomorrow's legacy.”</p>
+        <ul class="stages"><li>Khảo sát</li><li>Sưu tầm</li><li>Nghiên cứu</li><li>Xuất bản</li><li>Không gian số</li><li>Phát huy</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="boi-canh">
+  <div class="in ctx">
+    <blockquote>Có những điều không thể dịch sang ngôn ngữ khác, chỉ có thể truyền lại.<cite>Tinh thần cốt lõi của Viet Legacy Center</cite></blockquote>
+    <div>
+      <p class="lede">Thị trường xuất bản truyền thống tại Việt Nam (in ấn, dàn trang, làm kỷ yếu) đang bước vào giai đoạn bão hòa. Trong khi đó, một nhu cầu hoàn toàn mới đang lớn dần: không chỉ “làm sách”, mà là quản trị ký ức, hệ thống hóa tri thức và kiến tạo di sản cho cá nhân, gia đình, doanh nghiệp, ngành nghề và địa phương.</p>
+      <p style="color:var(--soft)">Việt Nam đang bước vào giai đoạn dân số già hóa nhanh, tầng lớp trung lưu mở rộng và văn hóa “uống nước nhớ nguồn” vẫn giữ vai trò trung tâm trong đời sống gia đình, trong khi thị trường vẫn thiếu một đơn vị đủ năng lực toàn diện để biến những câu chuyện lớn thành sách, hồ sơ di sản, kho tư liệu số hay phim tài liệu xứng tầm.</p>
+      <div class="tags"><span>Dân số già hóa nhanh</span><span>Văn hóa hiếu đạo &amp; thờ cúng tổ tiên</span><span>Tầng lớp trung lưu mở rộng</span><span>Chưa có đối thủ trực tiếp rõ ràng</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gioi-thieu">
+  <div class="in">
+    <div class="head">
+      <div><p class="mark">Giới thiệu</p><h2>Chúng tôi không bán một cuốn sách. Chúng tôi kiến tạo tài sản tri thức.</h2></div>
+      <p class="lede">Viet Legacy Center là đơn vị chuyên nhận diện, sưu tầm, bảo tồn, biên tập và chuyển giao di sản của một con người, một gia đình, một tổ chức hoặc một cộng đồng cho các thế hệ tương lai.</p>
+    </div>
+    <div class="about">
+      <div>
+        <p>Chúng tôi tin rằng mỗi cuộc đời, mỗi gia đình và mỗi tổ chức đều mang trong mình những câu chuyện đáng được kể lại. Nhưng nếu không được sưu tầm, tổ chức và lưu giữ đúng cách, phần lớn những di sản ấy sẽ dần thất lạc chỉ sau một hoặc hai thế hệ. Viet Legacy Center ra đời để những giá trị tốt đẹp của quá khứ tiếp tục sống trong tương lai.</p>
+        <div class="vs">
+          <div class="no"><h4>Chúng tôi không phải là</h4><ul><li>Một nhà in thông thường</li><li>Một đơn vị làm sách thuê theo đơn đặt hàng</li><li>Một content agency sản xuất đại trà</li><li>Một đơn vị thiết kế đồ họa</li></ul></div>
+          <div class="yes"><h4 style="color:var(--gilt)">Chúng tôi là</h4><ul><li>Xuất bản &amp; nghiên cứu học thuật</li><li>Lịch sử truyền khẩu &amp; lưu trữ</li><li>Quản trị tri thức tổ chức</li><li>Phát triển di sản cá nhân &amp; cộng đồng</li></ul></div>
+        </div>
+      </div>
+      <div class="mvv">
+        <div><h3>Sứ mệnh</h3><p>Biến những tư liệu rời rạc của một con người, một gia đình hay một tổ chức thành hệ thống di sản có cấu trúc, có câu chuyện, có thể tra cứu, công bố và tiếp tục phát triển qua nhiều thế hệ.</p></div>
+        <div><h3>Tầm nhìn</h3><p>Trở thành nền tảng hàng đầu tại Việt Nam trong lĩnh vực nhận diện và phát huy di sản cá nhân, gia đình, dòng họ, tổ chức và cộng đồng.</p></div>
+        <div><h3>Điều chúng tôi tin</h3><p>Khách hàng không mua một sản phẩm. Họ tìm một nơi để gửi gắm nhu cầu sâu sắc nhất: được ghi nhớ, được trân trọng, và để lại điều gì đó có giá trị cho thế hệ mai sau.</p></div>
+      </div>
+    </div>
+    <div class="vals" id="vals"></div>
+  </div>
+</section>
+
+<section class="band paper" id="dich-vu">
+  <div class="in">
+    <div class="head">
+      <div><p class="mark">5 dòng sản phẩm chiến lược</p><h2>Mỗi di sản, một hành trình riêng</h2></div>
+      <p class="lede">Năm dòng sản phẩm phục vụ năm nhóm khách hàng khác nhau, nhưng đều chia sẻ chung một triết lý: tạo ra tài sản tri thức có giá trị dài hạn, không chỉ là sản phẩm tiêu dùng một lần.</p>
+    </div>
+    <div class="shelf" id="shelf"></div>
+  </div>
+</section>
+
+<section class="band" id="khach-hang">
+  <div class="in">
+    <div class="head">
+      <div><p class="mark">Đối tượng khách hàng</p><h2>Bốn nhóm khách hàng, một nhu cầu chung</h2></div>
+      <p class="lede">Lưu giữ, hệ thống hóa và truyền lại những gì có giá trị, dù đó là ký ức một gia đình hay lịch sử một tổ chức.</p>
+    </div>
+    <table class="tbl">
+      <thead><tr><th>Nhóm khách hàng</th><th>Dòng sản phẩm chính</th><th>Giá tham khảo</th></tr></thead>
+      <tbody id="aud"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="band dark" id="quy-trinh">
+  <div class="in">
+    <div class="head">
+      <div><p class="mark">Quy trình hợp tác</p><h2 style="color:#f5efe2">Sáu tầng, để di sản có cấu trúc</h2></div>
+      <p class="lede">Mọi dự án, dù cho cá nhân hay tổ chức, đều được xây dựng theo sáu tầng, từ khảo sát ban đầu đến khi di sản tiếp tục sống và lan tỏa.</p>
+    </div>
+    <ol class="route" id="route"></ol>
+  </div>
+</section>
+
+<section class="band paper" id="bang-gia">
+  <div class="in">
+    <div class="head">
+      <div><p class="mark">Bảng giá tham khảo</p><h2>Bốn gói dịch vụ, một con đường nâng cấp</h2></div>
+      <p class="lede">Mỗi gói có thể điều chỉnh theo khối lượng tư liệu, số buổi phỏng vấn và mục tiêu công bố của từng dự án.</p>
+    </div>
+    <div class="prices" id="prices"></div>
+    <p class="note">* Với nhân vật ít tư liệu, Viet Legacy Center tính theo ngày công hoặc bán theo mô-đun (chỉ chọn hồ sơ, sách, website hoặc phim), mức khởi điểm từ khoảng 20 triệu đồng.</p>
+  </div>
+</section>
+
+<section class="band" id="nang-luc">
+  <div class="in">
+    <div class="head">
+      <div><p class="mark">Điểm khác biệt</p><h2>Năm năng lực cốt lõi</h2></div>
+      <p class="lede">Điều làm nên một di sản xứng tầm không nằm ở bản in, mà ở năm năng lực vận hành cùng nhau.</p>
+    </div>
+    <div class="diff" id="diff"></div>
+  </div>
+</section>
+
+<section class="band paper" id="du-an">
+  <div class="in">
+    <div class="head">
+      <div><p class="mark">Dự án mẫu</p><h2>Những di sản chúng tôi có thể cùng bạn kiến tạo</h2></div>
+      <p class="lede">Bốn nhóm hình mẫu tiêu biểu, đủ đa dạng để hình dung phạm vi công việc của Viet Legacy Center.</p>
+    </div>
+    <div class="folio" id="folio"></div>
+    <p class="note">* Đây là các hình mẫu dự án minh họa phạm vi năng lực. Mọi câu chuyện thực tế đều được xây dựng riêng theo tư liệu và mong muốn của từng khách hàng.</p>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="in">
+    <svg viewBox="0 0 64 24" aria-hidden="true"><path d="M0 12h24M40 12h24" stroke="#b08d50"/><rect x="26" y="6" width="12" height="12" transform="rotate(45 32 12)" fill="#b08d50"/></svg>
+    <blockquote>Chúng tôi không chỉ lưu giữ quá khứ. Chúng tôi giúp những giá trị tốt đẹp của quá khứ tiếp tục sống trong tương lai.</blockquote>
+    <a href="#lien-he" class="btn">Đặt lịch tư vấn miễn phí</a>
+  </div>
+</section>
+
+<section class="band" id="lien-he">
+  <div class="in contact">
+    <div>
+      <p class="mark">Liên hệ</p>
+      <h2>Bắt đầu hành trình di sản của bạn</h2>
+      <p class="lede" style="margin:18px 0 28px">Để lại thông tin, đội ngũ Viet Legacy Center sẽ liên hệ để trao đổi về tư liệu hiện có và đề xuất phương án phù hợp, không ràng buộc, không áp lực.</p>
+      <div class="cl"><span>Email</span><a href="mailto:hello@vietlegacycenter.vn">hello@vietlegacycenter.vn</a></div>
+      <div class="cl"><span>Điện thoại</span><a href="tel:+84000000000">+84 (0) 000 000 000</a></div>
+      <div class="cl"><span>Website</span><span>www.vietlegacycenter.vn</span></div>
+      <div class="cl"><span>Văn phòng</span><span>Hà Nội · TP. Hồ Chí Minh</span></div>
+    </div>
+    <form id="form" novalidate>
+      <div class="row">
+        <div><label for="fname">Họ và tên *</label><input id="fname" name="fname" required autocomplete="name"></div>
+        <div><label for="fphone">Số điện thoại *</label><input id="fphone" name="fphone" type="tel" required autocomplete="tel"></div>
+      </div>
+      <div class="row">
+        <div><label for="femail">Email</label><input id="femail" name="femail" type="email" autocomplete="email"></div>
+        <div><label for="ftype">Loại di sản quan tâm</label>
+          <select id="ftype" name="ftype"><option>Cá nhân &amp; gia đình</option><option>Gia đình &amp; dòng họ</option><option>Tổ chức &amp; doanh nghiệp</option><option>Ngành nghề &amp; hiệp hội</option><option>Cộng đồng &amp; địa phương</option></select></div>
+      </div>
+      <div><label for="fpack">Gói quan tâm</label>
+        <select id="fpack" name="fpack"><option>Chưa chắc, cần tư vấn</option><option>Khảo sát di sản</option><option>Hồ sơ di sản</option><option>Phát huy di sản</option><option>Di sản toàn diện</option></select></div>
+      <div><label for="fmsg">Đôi nét về câu chuyện của bạn</label><textarea id="fmsg" name="fmsg" placeholder="Ví dụ: tôi muốn lưu giữ hồi ký của bố tôi, hiện có khoảng 200 bức ảnh và vài cuốn nhật ký..."></textarea></div>
+      <button type="submit" class="btn">Gửi yêu cầu tư vấn</button>
+      <div class="ok" id="ok" role="status"></div>
+      <p class="fn">Gửi yêu cầu sẽ mở sẵn email tới hello@vietlegacycenter.vn. Chúng tôi phản hồi trong vòng 24 giờ làm việc.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="band">
+  <div class="in">
+    <div class="ft">
+      <div><img src="data:image/jpeg;base64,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" alt="Viet Legacy Center"><p style="margin-top:14px;font-family:var(--serif);font-style:italic;color:var(--gilt)">“Today's memories, tomorrow's legacy.”</p></div>
+      <div><h5>Điều hướng</h5><a href="#gioi-thieu">Giới thiệu</a><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a></div>
+      <div><h5>Dự án</h5><a href="#bang-gia">Bảng giá</a><a href="#du-an">Dự án mẫu</a><a href="#khach-hang">Khách hàng</a></div>
+      <div><h5>Liên hệ</h5><a href="mailto:hello@vietlegacycenter.vn">hello@vietlegacycenter.vn</a><a href="#lien-he">Đặt lịch tư vấn</a></div>
+    </div>
+    <div class="fb"><span>© 2026 Viet Legacy Center. Ký ức hôm nay, di sản mai sau.</span><span>Trung tâm Di sản &amp; Tri thức Việt</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const vals=[["I","Trung thực với tư liệu","Tôn trọng sự thật lịch sử, không tô vẽ hay cắt xén câu chuyện."],["II","Tận tâm như người nhà","Lắng nghe và đồng hành cùng thân chủ như chính di sản của mình."],["III","Nghiêm cẩn trong nghiên cứu","Đối chiếu, xác minh trước khi công bố bất kỳ chi tiết nào."],["IV","Tinh tế trong thể hiện","Biến tư liệu thành sách, phim và không gian số có giá trị thẩm mỹ lâu bền."],["V","Bền vững theo thời gian","Mọi di sản được xây dựng để tiếp tục cập nhật qua nhiều thế hệ."]];
+$("vals").innerHTML=vals.map(v=>`<div><b>${v[0]}</b><h4>${v[1]}</h4><p>${v[2]}</p></div>`).join("");
+
+const svc=[["Legacy Book Project","Cá nhân · gia đình · doanh nhân",["Hồi ký & tự truyện","Sách tư tưởng","Sách gia tộc & gia phả hiện đại","Hồ sơ di sản cá nhân","Phim chân dung ngắn"]],
+["Institutional Memory Project","Doanh nghiệp · tổ chức · đại học",["Lịch sử doanh nghiệp","Văn hóa tổ chức","Ấn phẩm kỷ niệm 20–50 năm","Archive số","Phim & podcast nội bộ","Triển lãm & bảo tàng mini"]],
+["Industry Heritage Project","Ngành nghề · hiệp hội · bộ ngành",["Lịch sử ngành toàn diện","Chân dung nhân vật tiêu biểu","Triển lãm lịch sử ngành","Thư viện số ngành"]],
+["Local Heritage & Tourism","Địa phương · khu du lịch · làng nghề",["Địa chí hiện đại","Sách văn hóa – du lịch – ẩm thực","Bản đồ ký ức","Phim & podcast địa phương"]],
+["Knowledge Archive & Digital Legacy","Mọi đối tượng cần số hóa & lưu trữ",["Số hóa tư liệu","Thư viện số","AI knowledge base nội bộ","Website di sản riêng"]]];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const tome=["Tập I","Tập II","Tập III","Tập IV","Tập V"];
+$("shelf").innerHTML=svc.map((s,i)=>`<article class="book"><div class="cover"><small>${tome[i]}</small><h3>${esc(s[0])}</h3></div><div class="body"><div class="aud">${esc(s[1])}</div><ul>${s[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></article>`).join("");
+
+const aud=[["Cá nhân & gia đình","Khảo sát & định hướng di sản · Hồ sơ di sản cá nhân · Phát huy & xuất bản di sản","20 triệu – 1 tỷ đồng"],["Gia đình & dòng họ","Gia phả & ký ức gia đình · Di sản dòng họ toàn diện","100 triệu – vài tỷ đồng"],["Tổ chức & doanh nghiệp","Hồ sơ lịch sử tổ chức · Di sản doanh nghiệp toàn diện · Ký ức tổ chức (trường học, viện nghiên cứu…)","250 triệu – 3 tỷ đồng"],["Cộng đồng & địa phương","Hồ sơ ký ức cộng đồng · Bảo tàng số cộng đồng","200 triệu – 2 tỷ đồng"]];
+$("aud").innerHTML=aud.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("");
+
+const steps=[["Khảo sát & kiểm kê","Xác định toàn bộ tư liệu đang tồn tại, lập một “bản đồ di sản” trả lời: có gì, ở đâu, tình trạng ra sao, cần ưu tiên xử lý điều gì."],["Sưu tầm & số hóa","Thu nhận tài liệu từ gia đình, đồng nghiệp, thư viện, báo chí; scan, chụp, chuyển đổi băng đĩa cũ; mã hóa và lập danh mục tra cứu."],["Nghiên cứu & kiến tạo câu chuyện","Phỏng vấn nhân vật, người thân, đồng nghiệp; đối chiếu tư liệu; xây dựng niên biểu và xác định những chủ đề chính của di sản."],["Biên tập & xuất bản","Hình thành sách tiểu sử, hồi ký, tuyển tập, sách ảnh hoặc kỷ yếu, từ ấn phẩm nội bộ giới hạn đến sách phát hành rộng rãi có ISBN."],["Không gian di sản số","Một không gian riêng trên nền tảng Viet Legacy Center: tiểu sử, dòng thời gian, thư viện tác phẩm, bộ sưu tập ảnh, video; công khai hoặc riêng tư cho gia đình."],["Công bố & phát huy di sản","Lễ ra mắt sách, triển lãm, tọa đàm, phim tài liệu ngắn, podcast, chương trình giáo dục, để di sản tiếp tục được cập nhật qua nhiều thế hệ."]];
+$("route").innerHTML=steps.map((s,i)=>`<li><div class="dot">${i+1}</div><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p></li>`).join("");
+
+const plans=[["Khảo sát di sản","20 – 30 triệu đồng",["Khảo sát tư liệu ban đầu","Phỏng vấn sơ bộ gia đình","Lập danh mục tư liệu & niên biểu sơ bộ","Đề xuất phương án bảo tồn, xuất bản","Báo giá chi tiết cho dự án tiếp theo"]],
+["Hồ sơ di sản","~198 triệu đồng",["Sưu tầm & kiểm kê 500–1.500 tư liệu","Số hóa 1.000–2.000 trang, 300–500 ảnh","2–3 buổi phỏng vấn nhân vật, 5–8 người liên quan","Tiểu sử 10.000–20.000 chữ & niên biểu","Ấn phẩm nội bộ 120–200 trang, in 30–50 bản","Trang di sản số cơ bản"],1],
+["Phát huy di sản","Từ 500 triệu đồng",["Nghiên cứu chuyên sâu, 10–15 phỏng vấn","Xuất bản sách chính thức 250–350 trang, có ISBN","Không gian di sản số riêng","Phim chân dung 10–15 phút","Buổi công bố quy mô 50–100 khách"]],
+["Di sản toàn diện","700 triệu – 1 tỷ+",["Bộ sách nhiều tập, tuyển tập tác phẩm","20–30 phỏng vấn, phim tài liệu 20–30 phút","Website riêng có kho tìm kiếm","Triển lãm tư liệu, sự kiện 150–300 khách","Kế hoạch quản trị di sản 2–3 năm"]]];
+$("prices").innerHTML=plans.map(p=>`<div class="plan${p[3]?" hot":""}">${p[3]?'<span class="tag">Được chọn nhiều</span>':""}<h3>${esc(p[0])}</h3><div class="amt">${esc(p[1])}</div><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join("")}</ul><a href="#lien-he" class="btn${p[3]?"":" ghost"}" data-pack="${esc(p[0])}">Tư vấn gói này</a></div>`).join("");
+
+const ic=['<path d="M8 32V8h16l8 8v16z"/><path d="M24 8v8h8"/><circle cx="18" cy="22" r="5"/><path d="M22 26l5 5"/>','<path d="M6 10c6-3 10-3 14 0v22c-4-3-8-3-14 0z"/><path d="M34 10c-6-3-10-3-14 0v22c4-3 8-3 14 0z"/>','<rect x="6" y="8" width="28" height="18"/><path d="M14 32h12M20 26v6M11 20l5-5 4 3 6-6"/>','<path d="M8 28c0-10 6-18 12-18s12 8 12 18"/><path d="M14 30c2-6 4-9 6-9s4 3 6 9"/><circle cx="20" cy="8" r="2"/>','<circle cx="20" cy="20" r="4"/><circle cx="8" cy="10" r="3"/><circle cx="32" cy="10" r="3"/><circle cx="8" cy="31" r="3"/><circle cx="32" cy="31" r="3"/><path d="M11 12l6 5M29 12l-6 5M11 29l6-6M29 29l-6-6"/>'];
+const diff=[["Năng lực nghiên cứu","Chủ động tìm kiếm, đối chiếu và xác minh từ thư viện, báo chí, cơ quan lưu trữ, không chỉ nhận tư liệu từ gia đình."],["Năng lực xuất bản","Biến tư liệu thành một cuốn sách nghiêm túc, đẹp và có giá trị lâu dài, với đầy đủ quy trình biên tập, thiết kế và cấp phép."],["Năng lực công nghệ","Không gian di sản số có cấu trúc thật sự: thư viện, dòng thời gian, kho tìm kiếm toàn văn, không chỉ một website giới thiệu."],["Năng lực kể chuyện","Tạo nên chiều sâu về con người, tổ chức và thời đại, thay vì chỉ liệt kê sự kiện và số liệu."],["Năng lực phát huy di sản","Kết nối sách, giáo dục, truyền thông, triển lãm và cộng đồng để di sản tiếp tục lan tỏa sau khi hoàn thành."]];
+$("diff").innerHTML=diff.map((d,i)=>`<div><svg viewBox="0 0 40 40" aria-hidden="true">${ic[i]}</svg><h4>${esc(d[0])}</h4><p>${esc(d[1])}</p></div>`).join("");
+
+const folio=[["Doanh nghiệp",["50 năm một ngân hàng Việt Nam","Lịch sử một tập đoàn gia đình qua 3 thế hệ","Người sáng lập & văn hóa doanh nghiệp","Hành trình một thương hiệu Việt vươn tầm quốc tế"]],["Ngành nghề",["Lịch sử ngành hàng không Việt Nam","Ký ức đường sắt Việt Nam qua một thế kỷ","Lịch sử báo chí Việt Nam thời Đổi Mới","Lịch sử ngành xuất bản Việt Nam hiện đại"]],["Địa phương",["Ký ức Thiên Cầm: di sản biển miền Trung","Phú Quốc: biển đảo, con người và du lịch","Một làng nghề Việt qua ký ức thợ thủ công","Địa chí hiện đại một huyện vùng biên"]],["Cá nhân & gia đình",["Hồi ký doanh nhân thế hệ đầu Đổi Mới","Gia tộc & di sản tri thức qua 5 đời","Người cha sáng lập: di sản và triết lý","Một đời kiến tạo: hành trình trí thức Việt"]]];
+$("folio").innerHTML=folio.map(f=>`<div class="fol"><span class="tab">${esc(f[0])}</span><ul>${f[1].map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+const nav=$("nav"),menu=$("menu");
+menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.setAttribute("aria-expanded",o)});
+$("links").addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}});
+$("prices").addEventListener("click",e=>{const p=e.target.closest("[data-pack]");if(p)$("fpack").value=p.dataset.pack});
+
+const KEY="vlc-draft",ids=["fname","fphone","femail","ftype","fpack","fmsg"];
+try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");ids.forEach(k=>{if(d[k])$(k).value=d[k]})}catch(e){}
+$("form").addEventListener("input",()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(ids.map(k=>[k,$(k).value]))))}catch(e){}});
+$("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=Object.fromEntries(ids.map(k=>[k,$(k).value.trim()])),ok=$("ok");
+  if(!v.fname||!v.fphone){ok.textContent="Vui lòng điền họ tên và số điện thoại.";ok.classList.add("show");(v.fname?$("fphone"):$("fname")).focus();return}
+  const body=`Họ tên: ${v.fname}\nSĐT: ${v.fphone}\nEmail: ${v.femail}\nLoại di sản: ${v.ftype}\nGói quan tâm: ${v.fpack}\n\nCâu chuyện:\n${v.fmsg}`;
+  location.href="mailto:hello@vietlegacycenter.vn?subject="+encodeURIComponent("Yêu cầu tư vấn di sản: "+v.fname)+"&body="+encodeURIComponent(body);
+  ok.textContent="Ứng dụng email của bạn sẽ mở với nội dung đã điền sẵn. Nếu không thấy, vui lòng gửi trực tiếp tới hello@vietlegacycenter.vn hoặc gọi +84 (0) 000 000 000.";
+  ok.classList.add("show");
+});
+}
+</script>
+</body>
+</html>
