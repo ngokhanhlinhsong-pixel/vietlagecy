@@ -474,7 +474,7 @@ form .btn{justify-self:stretch}
       <div><label for="fmsg">Đôi nét về câu chuyện của bạn</label><textarea id="fmsg" name="fmsg" placeholder="Ví dụ: tôi muốn lưu giữ hồi ký của bố tôi, hiện có khoảng 200 bức ảnh và vài cuốn nhật ký..."></textarea></div>
       <button type="submit" class="btn">Gửi yêu cầu tư vấn</button>
       <div class="ok" id="ok" role="status"></div>
-      <p class="fn">Gửi yêu cầu sẽ mở sẵn email tới hello@vietlegacycenter.vn. Chúng tôi phản hồi trong vòng 24 giờ làm việc.</p>
+      <p class="fn">Chúng tôi phản hồi trong vòng 24 giờ làm việc.</p>
     </form>
   </div>
 </section>
@@ -532,6 +532,9 @@ menu.addEventListener("click",()=>{const o=nav.classList.toggle("open");menu.set
 $("links").addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}});
 $("prices").addEventListener("click",e=>{const p=e.target.closest("[data-pack]");if(p)$("fpack").value=p.dataset.pack});
 
+// ===== DÁN LINK GOOGLE APPS SCRIPT VÀO GIỮA HAI DẤU NGOẶC KÉP DƯỚI ĐÂY =====
+const SHEET_URL="https://script.google.com/macros/s/AKfycbwN867lJnRfLDmx1BTz-m5sMMBQsh5iaZ0JMv0T7ZySmeql3cgwASsGd-ubQ0v7BWqsbg/exec";
+// ============================================================================
 const KEY="vlc-draft",ids=["fname","fphone","femail","ftype","fpack","fmsg"];
 try{const d=JSON.parse(localStorage.getItem(KEY)||"{}");ids.forEach(k=>{if(d[k])$(k).value=d[k]})}catch(e){}
 $("form").addEventListener("input",()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(ids.map(k=>[k,$(k).value]))))}catch(e){}});
@@ -539,9 +542,24 @@ $("form").addEventListener("submit",e=>{
   e.preventDefault();
   const v=Object.fromEntries(ids.map(k=>[k,$(k).value.trim()])),ok=$("ok");
   if(!v.fname||!v.fphone){ok.textContent="Vui lòng điền họ tên và số điện thoại.";ok.classList.add("show");(v.fname?$("fphone"):$("fname")).focus();return}
+  const btn=$("form").querySelector('button[type="submit"]');
+  if(SHEET_URL){
+    btn.disabled=true;btn.textContent="Đang gửi...";
+    fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(Object.assign({trang:location.href},v))})
+    .then(()=>{
+      ok.textContent="Cảm ơn "+v.fname+"! Yêu cầu của bạn đã được gửi. Viet Legacy Center sẽ liên hệ trong vòng 24 giờ làm việc.";
+      ok.classList.add("show");$("form").reset();try{localStorage.removeItem(KEY)}catch(e){}
+    })
+    .catch(()=>{
+      ok.textContent="Chưa gửi được, vui lòng thử lại hoặc gửi email tới hello@vietlegacycenter.vn.";
+      ok.classList.add("show");
+    })
+    .finally(()=>{btn.disabled=false;btn.textContent="Gửi yêu cầu tư vấn"});
+    return;
+  }
   const body=`Họ tên: ${v.fname}\nSĐT: ${v.fphone}\nEmail: ${v.femail}\nLoại di sản: ${v.ftype}\nGói quan tâm: ${v.fpack}\n\nCâu chuyện:\n${v.fmsg}`;
   location.href="mailto:hello@vietlegacycenter.vn?subject="+encodeURIComponent("Yêu cầu tư vấn di sản: "+v.fname)+"&body="+encodeURIComponent(body);
-  ok.textContent="Ứng dụng email của bạn sẽ mở với nội dung đã điền sẵn. Nếu không thấy, vui lòng gửi trực tiếp tới hello@vietlegacycenter.vn hoặc gọi +84 (0) 000 000 000.";
+  ok.textContent="Ứng dụng email của bạn sẽ mở với nội dung đã điền sẵn. Nếu không thấy, vui lòng gửi trực tiếp tới hello@vietlegacycenter.vn.";
   ok.classList.add("show");
 });
 }
